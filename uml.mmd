@@ -1,0 +1,57 @@
+classDiagram
+    class Board {
+        -cells
+        +place(index, symbol)
+        +available_moves()
+        +winning_line()
+        +winner()
+        +is_draw()
+        +is_over()
+        +copy()
+        +reset()
+    }
+    class Game {
+        -board
+        -players
+        -scores
+        +play_turn()
+        +new_round()
+    }
+    class Player {
+        <<abstract>>
+        #name
+        #symbol
+        +is_human
+        +choose_move(board)*
+    }
+    class HumanPlayer {
+        -selected
+        +select(index)
+        +choose_move(board)
+    }
+    class ComputerPlayer {
+        -strategy
+        +choose_move(board)
+    }
+    class Strategy {
+        <<abstract>>
+        +pick(board, symbol)*
+    }
+    class TicTacToeApp {
+        -game
+        -canvas
+    }
+    class ChoiceBar {
+        -value
+        +value
+    }
+    TicTacToeApp *-- ChoiceBar
+    TicTacToeApp --> Game
+    Game *-- Board
+    Game o-- "2" Player
+    Player <|-- HumanPlayer
+    Player <|-- ComputerPlayer
+    ComputerPlayer o-- Strategy
+    Strategy <|-- RandomStrategy
+    RandomStrategy <|-- MediumStrategy
+    Strategy <|-- MinimaxStrategy
